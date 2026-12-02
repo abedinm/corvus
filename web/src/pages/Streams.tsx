@@ -13,7 +13,8 @@ import { ConfirmDialog, RowMenu, Sheet, SheetCancel, useDirty } from "../compone
 import { Table, THead, Td, Th, Tr } from "../components/ui/table";
 import { useResource } from "../hooks/useResource";
 import { useCan } from "../lib/rbac";
-import { sortStreams, toggleStreamSort, type StreamSort } from "../lib/streamSort";
+import { toggleSort } from "../lib/sort";
+import { sortStreams, type StreamSort } from "../lib/streamSort";
 import { useI18n } from "../i18n";
 import { relTime } from "../lib/utils";
 
@@ -52,7 +53,7 @@ export default function Streams() {
     if (sort) rows.sort((a, b) => sortStreams(a, b, sort));
     return rows;
   }, [streams.data, q, sort]);
-  const toggleSort = (key: StreamSort["key"]) => setSort((cur) => toggleStreamSort(cur, key));
+  const onSort = (key: StreamSort["key"]) => setSort((cur) => toggleSort(cur, key));
 
   const open = (s?: Stream) => { setError(null); setEditing({ id: s?.id ?? null, form: s ? toForm(s) : { ...blank } }); };
   const f = editing?.form;
@@ -101,7 +102,7 @@ export default function Streams() {
           ) : (
             <Table>
               <THead><tr>
-                <SortTh label={t("incomingPort")} k="incoming" sort={sort} onSort={toggleSort} /><SortTh label={t("forwardTo")} k="forward" sort={sort} onSort={toggleSort} className="hidden md:table-cell" /><Th className="hidden sm:table-cell">{t("sslCol")}</Th>
+                <SortTh label={t("incomingPort")} k="incoming" sort={sort} onSort={onSort} /><SortTh label={t("forwardTo")} k="forward" sort={sort} onSort={onSort} className="hidden md:table-cell" /><Th className="hidden sm:table-cell">{t("sslCol")}</Th>
                 <Th>{t("status")}</Th><Th className="w-12"><span className="sr-only">{t("actions")}</span></Th>
               </tr></THead>
               <tbody>

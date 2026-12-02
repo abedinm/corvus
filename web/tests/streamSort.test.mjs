@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { sortStreams, toggleStreamSort } from "../src/lib/streamSort.ts";
+import { sortStreams } from "../src/lib/streamSort.ts";
 
 const stream = (id, incoming, host, port) => ({ id, incoming_port: incoming, forward_host: host, forward_port: port });
 
@@ -32,18 +32,5 @@ describe("sortStreams", () => {
   it("keeps the original order of equal rows", () => {
     const rows = [stream(1, 80, "a", 1), stream(2, 80, "b", 1)];
     assert.deepEqual(ids([...rows].sort((a, b) => sortStreams(a, b, { key: "incoming", dir: -1 }))), [1, 2]);
-  });
-});
-
-describe("toggleStreamSort", () => {
-  it("goes ascending -> descending -> original order", () => {
-    const asc = toggleStreamSort(null, "incoming");
-    assert.deepEqual(asc, { key: "incoming", dir: 1 });
-    assert.deepEqual(toggleStreamSort(asc, "incoming"), { key: "incoming", dir: -1 });
-    assert.equal(toggleStreamSort({ key: "incoming", dir: -1 }, "incoming"), null);
-  });
-
-  it("starts ascending when another column is active", () => {
-    assert.deepEqual(toggleStreamSort({ key: "incoming", dir: -1 }, "forward"), { key: "forward", dir: 1 });
   });
 });

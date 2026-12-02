@@ -12,9 +12,3 @@ export function sortStreams(a: SortableStream, b: SortableStream, s: StreamSort)
   if (s.key === "incoming") return (a.incoming_port - b.incoming_port) * s.dir;
   return (a.forward_host.localeCompare(b.forward_host) || a.forward_port - b.forward_port) * s.dir;
 }
-
-/** Ascending -> descending -> original order. */
-export function toggleStreamSort(cur: StreamSort | null, key: StreamSort["key"]): StreamSort | null {
-  if (cur?.key !== key) return { key, dir: 1 };
-  return cur.dir === 1 ? { key, dir: -1 } : null;
-}
