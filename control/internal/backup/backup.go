@@ -298,9 +298,6 @@ func cleanName(name string) (string, error) {
 	switch {
 	case !nested && (top == ManifestName || top == ReadmeName || top == DBName):
 	case slices.Contains(stateDirs, top):
-	case slices.Contains(regenerable, top):
-		// a Corvus data folder that a backup never contains
-		return "", invalid("unexpected entry %q", name)
 	default:
 		return "", invalid(NotABackup)
 	}
